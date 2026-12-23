@@ -270,3 +270,12 @@ progress::-moz-progress-bar { background: var(--oliv); }
   body:has(> main:not([hidden])) .karte { width: 100%; }
   body:has(> main:not([hidden])) .titelkarte { width: min(100%, max(18rem, (100svh - 9.5rem) * .695)); }
 }
+
+/* ---------- Fußzeile und Datenschutzseite ---------- */
+footer { margin-top: 2rem; font-size: .875rem; }
+@media (min-width: 66rem) { footer { grid-column: 1 / -1; } }
+footer a { display: inline-block; padding: .75rem 1rem; }
+.lesetext { width: min(100% - 2.5rem, 38rem); margin: 0 auto; text-align: left; line-height: 1.65; }
+.lesetext h1 { margin: 1.5rem 0 1rem; font-size: 1.75rem; font-weight: 500; }
+.lesetext h2 { margin: 2rem 0 .35rem; font-size: 1.2rem; font-weight: 600; line-height: 1.35; }
+.lesetext p { margin: 0 0 .75rem; }

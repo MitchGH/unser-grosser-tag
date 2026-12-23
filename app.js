@@ -53,7 +53,9 @@ function zeigeInhalt(inhalt) {
     text.append(...zeilen(punkt.text));
     if (punkt.karte) {
       text.append(neu("a", {
-        href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(punkt.karte)}`,
+        href: punkt.karte.startsWith("https://")
+          ? punkt.karte
+          : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(punkt.karte)}`,
         target: "_blank",
         rel: "noopener",
         textContent: "Karte öffnen",
