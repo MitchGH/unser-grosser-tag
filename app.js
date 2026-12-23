@@ -8,34 +8,68 @@ const eingerichtet = !config.workerAdresse.includes("DEIN-NAME");
 
 /* ---------- Inhalte ---------- */
 
+const neu = (art, eigenschaften) => Object.assign(document.createElement(art), eigenschaften);
+const schmuck = (datei, klasse) => neu("img", { src: `bilder/${datei}`, alt: "", className: klasse });
+
+// Zeilen wie auf der Einladung: "\n" trennt die Zeilen, *Sternchen* setzen fett
+function zeilen(text = "") {
+  return text.split("\n").flatMap((zeile, nr) => {
+    const span = neu("span", { className: "zeile" });
+    zeile.split("*").forEach((teil, i) => {
+      if (teil) span.append(i % 2 ? neu("strong", { textContent: teil }) : teil);
+    });
+    return nr ? [" ", span] : [span];
+  });
+}
+
+function absatz(text, klasse = "text") {
+  const p = neu("p", { className: klasse });
+  p.append(...zeilen(text));
+  return p;
+}
+
 function zeigeInhalt(inhalt) {
   document.title = inhalt.titel;
-  $("namenszug").alt = inhalt.titel;
-  $("namenszug").src = inhalt.namenszug;
+  // Titelseite: Zeichnung in pt der Einladung, das Motto steht auf den Grundlinien 115 und 134,35
+  $("motto").replaceChildren(...(inhalt.motto ?? "").split("\n").map((zeile, nr) => {
+    const tspan = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+    tspan.setAttribute("x", 177.13);
+    tspan.setAttribute("y", 115 + 19.35 * nr);
+    tspan.textContent = zeile;
+    return tspan;
+  }));
+  $("namenszug").setAttribute("href", inhalt.namenszug);
   $("datum").textContent = inhalt.datum;
-  $("einladung").textContent = inhalt.einladung;
-  $("details").replaceChildren(
-    ...inhalt.details.map((text) => Object.assign(document.createElement("p"), { textContent: text })),
-  );
+  $("titelbild").setAttribute("aria-label", `${inhalt.titel}, ${inhalt.datum}`);
+  $("spruch").replaceChildren(...zeilen(inhalt.fotos));
+  $("einladung").replaceChildren(...zeilen(inhalt.einladung));
+
   $("ablauf").replaceChildren();
   for (const punkt of inhalt.ablauf) {
     const li = document.createElement("li");
-    const zeit = Object.assign(document.createElement("time"), { textContent: punkt.zeit });
-    const bild = Object.assign(document.createElement("img"), { src: `bilder/${punkt.bild}.webp`, alt: "" });
-    const text = document.createElement("div");
-    text.append(punkt.text);
+    const bild = neu("img", { src: `bilder/${punkt.bild}.webp`, alt: "", width: 181, height: 171 });
+    const zeit = neu("time", { textContent: punkt.zeit });
+    const text = neu("div", { className: "was" });
+    text.append(...zeilen(punkt.text));
     if (punkt.karte) {
-      const link = Object.assign(document.createElement("a"), {
+      text.append(neu("a", {
         href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(punkt.karte)}`,
         target: "_blank",
         rel: "noopener",
         textContent: "Karte öffnen",
-      });
-      text.append(document.createElement("br"), link);
+      }));
     }
     li.append(bild, zeit, text);
     $("ablauf").append(li);
   }
+
+  // Zwischen den Absätzen das Zweiglein, vor der letzten Zeile das Herz
+  $("details").replaceChildren(
+    ...inhalt.details.flatMap((text, nr) => (nr ? [schmuck("zweiglein.webp", "zweiglein"), absatz(text)] : [absatz(text)])),
+    schmuck("herz.png", "herz"),
+    absatz(inhalt.absage, "text klein"),
+  );
+
   $("tor").hidden = true;
   $("titel").hidden = false;
   document.querySelector("main").hidden = false;
@@ -83,7 +117,7 @@ async function oeffne(versuch) {
   }
   if (!inhalt) {
     if (merker.lies("upload-code") === versuch) merker.setze("upload-code", "");
-    return frageCode("Der Code stimmt nicht. Scannt den QR-Code noch einmal oder tippt den Code ein.");
+    return frageCode("Der Code stimmt nicht. Scannt den QR-\u2060Code noch einmal oder tippt den Code ein.");
   }
   code = versuch;
   merker.setze("upload-code", code);
@@ -96,7 +130,7 @@ function leseCode() {
   if (code) return; // schon offen
   const versuch = new URLSearchParams(location.hash.slice(1)).get("code") || merker.lies("upload-code");
   if (versuch) oeffne(versuch);
-  else frageCode("Diese Seite ist nur für unsere Gäste. Scannt den QR-Code auf eurer Einladung oder tippt den Code ein.");
+  else frageCode("Diese Seite ist nur für unsere Gäste. Scannt den QR-\u2060Code auf eurer Einladung oder tippt den Code ein.");
 }
 
 $("code-formular").addEventListener("submit", (e) => {
