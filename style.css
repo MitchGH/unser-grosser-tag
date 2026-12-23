@@ -1,0 +1,137 @@
+@font-face {
+  font-family: Lora;
+  src: url(schriften/lora.woff2) format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  --oliv: #586246;
+  --tief: #3c4430;
+  --gold: #c9a95c;
+  --salbei: #eef0e8;
+  --fehler: #9b2f24;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--tief);
+  font: 500 1.125rem/1.6 Lora, Georgia, serif;
+  text-align: center;
+}
+img { max-width: 100%; height: auto; }
+
+/* Titelkarte: der Rahmen der Einladung */
+.karte {
+  width: min(94vw, 27rem);
+  aspect-ratio: 1039 / 1497;
+  margin: 1rem auto 0;
+  background: url(bilder/rahmen.webp) center / 100% 100% no-repeat;
+  display: grid;
+  place-items: center;
+}
+.karte-inhalt { width: 74%; }
+h1 { margin: 0; line-height: 0; }
+h1 img { width: 92%; mix-blend-mode: multiply; } /* Blätter scheinen durch das Weiß */
+.tor-titel { font-size: 1.6rem; font-weight: 500; line-height: 1.25; text-wrap: balance; }
+#tor-text { margin: .75rem 0 1rem; }
+#datum { margin: 1.25rem 0 1.5rem; }
+
+main { width: min(100% - 2.5rem, 34rem); margin: 0 auto 5rem; }
+section { padding: 3rem 0; }
+h2 { margin: 0 0 1rem; line-height: 0; }
+h2:focus { outline: none; }
+h2 img { height: 7rem; width: auto; }
+.einleitung { margin: 0 auto 1.75rem; max-width: 28rem; text-wrap: balance; }
+.leise { font-size: 1rem; font-weight: 400; }
+.zweig { display: block; width: 11rem; margin: 0 auto; }
+
+/* Formular */
+label { display: block; margin-bottom: .35rem; }
+input:not(.versteckt) {
+  display: block;
+  width: min(100%, 20rem);
+  min-height: 3rem;
+  margin: 0 auto 1rem;
+  padding: .5rem 1rem;
+  border: 1px solid var(--oliv);
+  border-radius: 1.5rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+.knopf {
+  min-height: 3.25rem;
+  padding: .6rem 1.6rem;
+  border: 0;
+  border-radius: 1.7rem;
+  background: var(--oliv);
+  color: #fff;
+  font: 600 1.0625rem/1.3 Lora, Georgia, serif;
+  cursor: pointer;
+}
+.knopf:hover { background: var(--tief); }
+:is(.knopf, input, a):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.versteckt { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.hinweis { padding: 1rem 1.25rem; border-radius: 1rem; background: var(--salbei); }
+
+/* Fortschritt */
+#stand { margin-top: 1.75rem; }
+#stand-text { margin: 0 0 .5rem; font-weight: 600; }
+progress {
+  appearance: none;
+  width: 100%;
+  height: .6rem;
+  border: 0;
+  border-radius: .3rem;
+  overflow: hidden;
+  background: var(--salbei);
+}
+progress::-webkit-progress-bar { background: var(--salbei); }
+progress::-webkit-progress-value { background: var(--oliv); }
+progress::-moz-progress-bar { background: var(--oliv); }
+
+/* Abzüge: jedes Bild „entwickelt“ sich, während es hochlädt */
+#abzuege {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: .75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+#abzuege li {
+  --fertig: 0;
+  min-width: 0;
+  padding: .4rem .4rem .25rem;
+  border: 1px solid #d9dccf;
+  background: #fff;
+  font-size: .875rem;
+}
+.bild {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--salbei);
+}
+.bild canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: calc(.2 + .8 * var(--fertig));
+  filter: grayscale(calc(1 - var(--fertig)));
+}
+.bild span { max-width: 100%; padding: .25rem; overflow-wrap: anywhere; font-size: .75rem; line-height: 1.3; }
+#abzuege .fehler { border-color: var(--fehler); color: var(--fehler); }
+
+/* Ablauf */
+#ablauf { display: grid; gap: 1.5rem; margin: 0 auto; padding: 0; max-width: 25rem; list-style: none; text-align: left; }
+#ablauf li { display: grid; grid-template-columns: 3.25rem 3.5rem 1fr; gap: 1rem; align-items: center; }
+#ablauf img { width: 3.25rem; height: 3.25rem; object-fit: contain; }
+#ablauf time { font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
+#ablauf a { display: inline-block; padding: .35rem 0; }
+a { color: var(--oliv); text-underline-offset: .2em; }
+#details p { margin: 0 auto 1.25rem; max-width: 27rem; text-wrap: balance; }

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.workers.dev https://www.googleapis.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <title>Einladung</title>
+  <link rel="icon" href="bilder/herz.png">
+  <link rel="preload" href="schriften/lora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="karte">
+    <div class="karte-inhalt" id="tor">
+      <h1 class="tor-titel">Schön, dass ihr da seid</h1>
+      <p id="tor-text" role="status">Einen Moment …</p>
+      <form id="code-formular" hidden>
+        <label for="code">Code von der Einladung</label>
+        <input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        <button class="knopf">Seite öffnen</button>
+      </form>
+    </div>
+    <div class="karte-inhalt" id="titel" hidden>
+      <h1><img id="namenszug" alt="" width="1100" height="650"></h1>
+      <p id="datum"></p>
+      <button type="button" class="knopf" id="zu-fotos">Fotos hochladen</button>
+    </div>
+  </header>
+
+  <main hidden>
+    <section id="fotos" aria-labelledby="fotos-titel">
+      <h2 id="fotos-titel" tabindex="-1"><img src="bilder/fotos.webp" alt="Fotos" width="800" height="458"></h2>
+      <p class="einleitung">Teilt eure Lieblingsmomente mit uns!</p>
+
+      <p id="hinweis" class="hinweis" hidden></p>
+
+      <div id="upload" hidden>
+        <label for="gast">Euer Name <span class="leise">(freiwillig)</span></label>
+        <input id="gast" autocomplete="name" maxlength="40">
+        <input id="dateien" type="file" accept="image/*,video/*" multiple class="versteckt" tabindex="-1" aria-hidden="true">
+        <button type="button" class="knopf" id="auswaehlen">Fotos und Videos auswählen</button>
+        <p class="leise">Der Upload startet sofort nach der Auswahl. Nur das Brautpaar sieht eure Bilder. Große Videos ladet ihr am besten im WLAN hoch.</p>
+      </div>
+
+      <div id="stand" hidden>
+        <p id="stand-text" role="status"></p>
+        <progress id="stand-balken" max="1" value="0" aria-label="Fortschritt"></progress>
+        <p id="offen-lassen" class="leise">Lasst diese Seite offen, bis alles fertig ist.</p>
+        <button type="button" class="knopf" id="nochmal" hidden></button>
+      </div>
+      <ul id="abzuege" aria-label="Ausgewählte Dateien"></ul>
+    </section>
+
+    <img class="zweig" src="bilder/zweig.webp" alt="" width="484" height="130">
+
+    <section aria-labelledby="ablauf-titel">
+      <h2 id="ablauf-titel"><img src="bilder/ablauf.webp" alt="Ablauf" width="800" height="347"></h2>
+      <p class="einleitung" id="einladung"></p>
+      <ol id="ablauf"></ol>
+    </section>
+
+    <img class="zweig" src="bilder/zweig.webp" alt="" width="484" height="130">
+
+    <section aria-labelledby="details-titel">
+      <h2 id="details-titel"><img src="bilder/details.webp" alt="Details" width="800" height="319"></h2>
+      <div id="details"></div>
+    </section>
+  </main>
+  <noscript><p class="hinweis">Bitte JavaScript einschalten, damit die Seite funktioniert.</p></noscript>
+</body>
+</html>
